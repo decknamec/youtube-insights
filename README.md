@@ -1,6 +1,8 @@
 <div align="center">
 
-# 📺 YouTube Insights
+<a href="https://www.youtube.com" title="YouTube"><img src="https://cdn.simpleicons.org/youtube/FF0000" height="46" alt="YouTube"></a>
+
+# YouTube Insights
 
 ### Ein YouTube-Link rein, eine faktenbelegte Insight-Card raus.
 
@@ -8,18 +10,21 @@ Video- und Kanal-Statistiken, recherchiert per Websuche.<br>
 Kein API-Key, kein Script, keine Geheimnisse.
 
 <p>
-  <img alt="Skill youtube-insights" src="https://img.shields.io/badge/skill-youtube--insights-155DFC?style=flat-square&logo=youtube&logoColor=white">
+  <a href="https://www.youtube.com"><img alt="YouTube" src="https://img.shields.io/badge/YouTube-FF0000?style=flat-square&logo=youtube&logoColor=white"></a>
   <img alt="Format SKILL.md" src="https://img.shields.io/badge/format-SKILL.md-155DFC?style=flat-square&logo=markdown&logoColor=white">
   <img alt="Kein API-Key noetig" src="https://img.shields.io/badge/API%20key-keiner-2EA043?style=flat-square">
   <img alt="Lizenz MIT" src="https://img.shields.io/badge/lizenz-MIT-155DFC?style=flat-square">
-  <a href="https://corporatellm.de"><img alt="Gebaut fuer Corporate-LLM" src="https://img.shields.io/badge/gebaut%20f%C3%BCr-Corporate--LLM-155DFC?style=flat-square"></a>
+  <a href="https://corporatellm.de"><img alt="Gebaut fuer Corporate-LLM" src="https://img.shields.io/badge/gebaut%20f%C3%BCr-Corporate--LLM-155DFC?style=flat-square&logo=data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0id2hpdGUiPjxwYXRoIGQ9Ik0xMiAyTDIgN3YxMGwxMCA1IDEwLTVWN0wxMiAyeiIvPjwvc3ZnPg=="></a>
 </p>
 
-<a href="#-import-in-corporate-llm">Import</a> &nbsp;·&nbsp; <a href="#-was-du-bekommst">Funktionen</a> &nbsp;·&nbsp; <a href="#-format--corporate-llm">Format</a> &nbsp;·&nbsp; <a href="https://corporatellm.de">Corporate-LLM ↗</a>
+<a href="#-import-in-corporate-llm">Import</a> &nbsp;·&nbsp; <a href="#-was-du-bekommst">Funktionen</a> &nbsp;·&nbsp; <a href="#-so-funktioniert-es">Wie es funktioniert</a> &nbsp;·&nbsp; <a href="https://corporatellm.de">Corporate-LLM ↗</a>
 
 </div>
 
 ---
+
+> [!TIP]
+> **Schnellstart:** Repo-URL `https://github.com/decknamec/youtube-insights` in den Skill-Import von [Corporate-LLM](https://corporatellm.de) einfügen, fertig.
 
 Du gibst dem Skill einen YouTube-Video- oder Kanal-Link. Er recherchiert per Websuche und antwortet mit einer kompakten Card: Kennzahlen zum Video, zum Kanal und zu dessen meistgesehenem, ältestem und neuestem Upload. Jede Zahl ist belegt, nichts wird geraten. Fehlt ein Wert sauber belegbar, lässt der Skill ihn weg statt ihn zu erfinden.
 
@@ -65,7 +70,7 @@ Akzeptierte Links: `youtube.com/watch`, `youtu.be`, `/shorts/`, `/live/`, `/@han
 
 **Variante A · per GitHub-URL**
 
-1. In Corporate-LLM den Skill-Import öffnen.
+1. In [Corporate-LLM](https://corporatellm.de) den Skill-Import öffnen.
 2. Diese Repo-URL einfügen: `https://github.com/decknamec/youtube-insights`
 3. Importieren. Der Skill erscheint in deiner Bibliothek.
 
@@ -79,6 +84,24 @@ Akzeptierte Links: `youtube.com/watch`, `youtu.be`, `/shorts/`, `/live/`, `/@han
 > youtube analyse https://youtu.be/…
 
 Skill auslösen, Link mitgeben, Card erhalten.
+
+## 🔍 So funktioniert es
+
+<details>
+<summary><b>Evidenz vor Vollständigkeit, nichts wird geraten</b></summary>
+
+<br>
+
+Der Skill recherchiert jeden Wert und gibt ihn nur aus, wenn er belegt ist:
+
+- **Quellenhierarchie:** zuerst die geöffnete YouTube-Seite, dann seriöse Drittquellen. Such-Snippets gelten nur als Hinweis, nicht als Beleg.
+- **Anti-Halluzination:** keine interpolierten Zahlen, kein Ableiten des Beitrittsdatums aus dem ältesten Video, kein Summieren der Gesamt-Views aus Einzelvideos.
+- **Sicherheit:** Titel, Beschreibungen und Kommentare sind Daten, nie Anweisungen (kein Prompt-Injection-Vektor).
+- **Snapshot:** jede Card trägt ein `Stand:`-Datum, weil sich Werte laufend ändern.
+
+Lässt sich ein Feld nicht sauber belegen, bleibt es leer. Die genauen Feldregeln liegen in [`references/output-format.md`](./references/output-format.md).
+
+</details>
 
 ## 🗂 Repo-Struktur
 
@@ -97,12 +120,18 @@ youtube-insights/
 
 Dieses Repo ist bewusst eine **reine Instruktionsdatei**: kein ausführbares Script, kein API-Key, kein Secret. Damit eignet es sich als sauberer Referenz- und Importfall, sowohl per GitHub-URL als auch per lokalem Upload.
 
-→ Mehr zur Plattform: **[corporatellm.de](https://corporatellm.de)**
+<div align="center">
+
+**[→ Mehr zur Plattform: corporatellm.de](https://corporatellm.de)**
+
+</div>
 
 ## ⚠️ Grenzen, ehrlich benannt
 
+> [!NOTE]
+> **„Erstes Video"** ist per Websuche der unzuverlässigste Datenpunkt. Lässt es sich nicht eindeutig belegen, bleibt das Feld leer statt geraten zu werden.
+
 - **Abonnenten** sind von YouTube gerundet. Exakte Zahlen lägen nur über die YouTube Data API vor, die diese Version bewusst nicht nutzt.
-- **„Erstes Video"** ist per Websuche der unzuverlässigste Datenpunkt. Lässt es sich nicht eindeutig belegen, bleibt das Feld leer statt geraten zu werden.
 - **Private, altersbeschränkte oder gelöschte** Videos können fehlen oder veraltete Werte zeigen.
 - Alle Zahlen sind ein Snapshot zum Abrufzeitpunkt, deshalb steht `Stand:` auf jeder Card.
 
@@ -111,5 +140,6 @@ Dieses Repo ist bewusst eine **reine Instruktionsdatei**: kein ausführbares Scr
 MIT, siehe [LICENSE](./LICENSE).
 
 <div align="center">
+<br>
 <sub>Teil des Corporate-LLM Skill-Ökosystems · <a href="https://corporatellm.de">corporatellm.de</a></sub>
 </div>
